@@ -29,3 +29,9 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-modal-pop {
+    animation: none !important;
+  }
+}

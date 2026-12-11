@@ -1,4 +1,16 @@
-import { PortalData, QuickActionLink } from "@/types/portal";
+import { PortalData, QuickActionLink, StartupPopupConfig } from "@/types/portal";
+
+export const DEFAULT_STARTUP_POPUP: StartupPopupConfig = {
+  enabled: false,
+  contentMode: "both",
+  badgeText: "Important Department Notice",
+  title: "Welcome to CSE & CSBS Department Portal",
+  message:
+    "Check updated Even Semester timetables, unit-wise study notes, old question papers, and the Academic Holiday Calendar.",
+  imageUrl: "",
+  actionLabel: "Explore Timetable & Notes",
+  actionUrl: "/timetable",
+};
 
 export const DEFAULT_SECTIONS_BY_YEAR: Record<string, string[]> = {
   "1": ["CSE-A", "CSE-B", "CSE-C", "CSE-D", "CSE-E", "CSBS"],
@@ -60,6 +72,7 @@ export const SEED_DATA: PortalData = {
     blockLocation: "CSE & CSBS Block — VNR VJIET, Bachupally, Hyderabad",
     quickLinks: DEFAULT_QUICK_LINKS,
     sectionsByYear: DEFAULT_SECTIONS_BY_YEAR,
+    startupPopup: DEFAULT_STARTUP_POPUP,
   },
 
   notices: [

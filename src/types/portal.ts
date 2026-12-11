@@ -8,6 +8,19 @@ export type HolidayType = "Public" | "College" | "Exam" | "Break";
 
 export type SubjectProgram = "CSE" | "CSBS" | "Common";
 
+export type PopupContentMode = "message" | "image" | "both";
+
+export interface StartupPopupConfig {
+  enabled: boolean;
+  contentMode: PopupContentMode;
+  badgeText: string;
+  title: string;
+  message: string;
+  imageUrl: string;
+  actionLabel?: string;
+  actionUrl?: string;
+}
+
 export interface QuickActionLink {
   id: string;
   title: string;
@@ -35,6 +48,7 @@ export interface DepartmentSettings {
   blockLocation: string;
   quickLinks?: QuickActionLink[];
   sectionsByYear?: Record<string, string[]>;
+  startupPopup?: StartupPopupConfig;
 }
 
 export interface Notice {

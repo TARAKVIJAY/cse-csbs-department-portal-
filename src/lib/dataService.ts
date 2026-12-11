@@ -1,4 +1,8 @@
-import { DEFAULT_SECTIONS_BY_YEAR, SEED_DATA } from "@/data/seedData";
+import {
+  DEFAULT_SECTIONS_BY_YEAR,
+  DEFAULT_STARTUP_POPUP,
+  SEED_DATA,
+} from "@/data/seedData";
 import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabase";
 import {
   AcademicCalendarConfig,
@@ -30,18 +34,27 @@ function formatSupabaseError(error: {
   return new Error(parts.join(" — "));
 }
 
+function hydrateSettings(
+  raw?: Partial<DepartmentSettings> | null
+): DepartmentSettings {
+  return {
+    ...SEED_DATA.settings,
+    ...(raw ?? {}),
+    sectionsByYear: raw?.sectionsByYear ?? DEFAULT_SECTIONS_BY_YEAR,
+    startupPopup: {
+      ...DEFAULT_STARTUP_POPUP,
+      ...(raw?.startupPopup ?? {}),
+    },
+  };
+}
+
 function loadLocalData(): PortalData {
   if (typeof window === "undefined") return SEED_DATA;
   try {
     const raw = window.localStorage.getItem(LOCAL_STORAGE_KEY);
     if (!raw) return SEED_DATA;
     const parsed = JSON.parse(raw) as Partial<PortalData>;
-    const settings: DepartmentSettings = {
-      ...SEED_DATA.settings,
-      ...(parsed.settings ?? {}),
-      sectionsByYear:
-        parsed.settings?.sectionsByYear ?? DEFAULT_SECTIONS_BY_YEAR,
-    };
+    const settings = hydrateSettings(parsed.settings);
     return {
       settings,
       notices: parsed.notices ?? SEED_DATA.notices,
@@ -110,13 +123,7 @@ export async function fetchPortalData(): Promise<{
       ? (settingsRes.data[0].data as Partial<DepartmentSettings>)
       : null;
 
-    const settings: DepartmentSettings = rawSettings
-      ? {
-          ...SEED_DATA.settings,
-          ...rawSettings,
-          sectionsByYear: rawSettings.sectionsByYear ?? DEFAULT_SECTIONS_BY_YEAR,
-        }
-      : SEED_DATA.settings;
+    const settings: DepartmentSettings = hydrateSettings(rawSettings);
 
     const notices: Notice[] = (noticesRes.data || []).map((n) => ({
       id: n.id,

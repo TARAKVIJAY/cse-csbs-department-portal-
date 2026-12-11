@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
+import StartupPopupModal from "@/components/StartupPopupModal";
 import { PortalDataProvider } from "@/context/PortalDataContext";
 import "./globals.css";
 
@@ -42,6 +43,7 @@ export default function RootLayout({
     <html lang="en" className={`${jakarta.variable} ${mono.variable}`}>
       <body className="flex min-h-screen flex-col font-sans">
         <PortalDataProvider>
+          <StartupPopupModal />
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />
